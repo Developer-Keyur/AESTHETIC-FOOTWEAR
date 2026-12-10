@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DK KICKS — Shoes & Footwear E-Commerce Platform
 
 A complete, premium footwear e-commerce web application built with **React (Vite)** frontend, **Node.js / Express** backend, and **MongoDB (Mongoose)** database.
@@ -88,3 +89,7 @@ npm run dev           # Vite dev server runs at http://localhost:5173
 - **Admin Account:** `admin@dkkicks.com` / `admin123` *(Full access to Admin Dashboard, Product CRUD, Order Statuses, Users)*
 - **Customer Account:** `user@dkkicks.com` / `user123` *(View past footwear purchases in ₹ INR)*
 - *Quick auto-fill buttons are provided directly on the Login page for convenience.*
+=======
+# AESTHETIC-FOOTWEAR
+ E-commerce website for aesthetic footwear.
+>>>>>>> 5d821f5cfa2f2c6299248db6cb8dfe61ff3756dd
