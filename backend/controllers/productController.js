@@ -1,4 +1,49 @@
+import crypto from 'crypto';
 import Product from '../models/Product.js';
+
+const uploadBufferToCloudinary = async (file) => {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    const err = new Error(
+      'File upload on Vercel requires CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET, or provide an image URL.'
+    );
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = 'dk-kicks';
+  const signaturePayload = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
+  const signature = crypto.createHash('sha1').update(signaturePayload).digest('hex');
+
+  const form = new FormData();
+  const blob = new Blob([file.buffer], { type: file.mimetype || 'image/jpeg' });
+  form.append('file', blob, file.originalname || 'shoe.jpg');
+  form.append('api_key', apiKey);
+  form.append('timestamp', String(timestamp));
+  form.append('folder', folder);
+  form.append('signature', signature);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: 'POST',
+    body: form,
+  });
+  const data = await res.json();
+  if (!res.ok || !data.secure_url) {
+    throw new Error(data.error?.message || 'Cloudinary image upload failed');
+  }
+  return data.secure_url;
+};
+
+const resolveUploadedImage = async (file) => {
+  if (!file) return null;
+  if (file.filename) return `/uploads/${file.filename}`;
+  if (file.buffer) return await uploadBufferToCloudinary(file);
+  return null;
+};
 
 // @desc    Fetch all products with filtering, search, and sorting
 // @route   GET /api/products
@@ -81,7 +126,7 @@ export const createProduct = async (req, res) => {
     // Determine image path (from uploaded file or body URL)
     let imageUrl = image;
     if (req.file) {
-      imageUrl = `/uploads/${req.file.filename}`;
+      imageUrl = await resolveUploadedImage(req.file);
     }
 
     if (!imageUrl) {
@@ -122,7 +167,7 @@ export const createProduct = async (req, res) => {
     const savedProduct = await product.save();
     res.status(201).json(savedProduct);
   } catch (error) {
-    res.status(500).json({ message: error.message || 'Error creating product' });
+    res.status(error.statusCode || 500).json({ message: error.message || 'Error creating product' });
   }
 };
 
@@ -167,7 +212,7 @@ export const updateProduct = async (req, res) => {
     }
 
     if (req.file) {
-      product.image = `/uploads/${req.file.filename}`;
+      product.image = await resolveUploadedImage(req.file);
     } else if (image) {
       product.image = image;
     }
@@ -175,7 +220,7 @@ export const updateProduct = async (req, res) => {
     const updatedProduct = await product.save();
     res.json(updatedProduct);
   } catch (error) {
-    res.status(500).json({ message: error.message || 'Error updating product' });
+    res.status(error.statusCode || 500).json({ message: error.message || 'Error updating product' });
   }
 };
 
