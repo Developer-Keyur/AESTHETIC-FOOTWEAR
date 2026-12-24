@@ -90,7 +90,7 @@ const AdminUsers = () => {
                     <td>{u.email}</td>
                     <td>
                       {u.role === 'admin' ? (
-                        <span className="badge" style={{ backgroundColor: 'rgba(255, 77, 0, 0.2)', color: 'var(--accent-light)' }}>
+                        <span className="badge" style={{ backgroundColor: 'rgba(201, 169, 110, 0.16)', color: 'var(--accent-light)', border: '1px solid var(--border-accent)' }}>
                           <Shield size={12} style={{ marginRight: '4px' }} /> Administrator
                         </span>
                       ) : (

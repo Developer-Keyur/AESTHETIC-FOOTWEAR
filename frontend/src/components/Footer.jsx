@@ -58,7 +58,7 @@ const Footer = () => {
             <Link to="/" className="navbar-brand">
               <div className="brand-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2 17C6 17 9 16 12 14L18 10C20 9 22 7 23 5C23.5 4 24 4 24 5C24 7 23 9 22 11L19 15C17 18 14 20 10 20L3 20C2 20 1.5 18.5 2 17Z" fill="#ff4d00"/>
+                  <path d="M2 17C6 17 9 16 12 14L18 10C20 9 22 7 23 5C23.5 4 24 4 24 5C24 7 23 9 22 11L19 15C17 18 14 20 10 20L3 20C2 20 1.5 18.5 2 17Z" fill="#c9a96e"/>
                   <path d="M4 19H21C22 19 22.5 19.5 22 20C21.5 20.5 20.5 21 19.5 21H5C3.5 21 3 20.5 3 20C3 19.5 3.5 19 4 19Z" fill="#ffffff"/>
                 </svg>
               </div>
