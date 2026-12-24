@@ -86,8 +86,8 @@ app.use((err, req, res, next) => {
 // Export Express app for Vercel
 export default app;
 
-// Run local server only in local development (never on Vercel / production)
-if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+// Start HTTP server on standard Node hosts (local, Render, etc.); skip in Vercel serverless
+if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
 
   app.listen(PORT, () => {

@@ -1,8 +1,12 @@
 import axios from 'axios';
 
 const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-const API_BASE_URL = rawApiUrl
-  ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`)
+const normalizedApiUrl =
+  rawApiUrl && !rawApiUrl.startsWith('/') && !/^https?:\/\//i.test(rawApiUrl)
+    ? `https://${rawApiUrl}`
+    : rawApiUrl;
+const API_BASE_URL = normalizedApiUrl
+  ? (normalizedApiUrl.endsWith('/api') ? normalizedApiUrl : `${normalizedApiUrl}/api`)
   : '/api';
 
 const api = axios.create({
