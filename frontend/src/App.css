@@ -2724,7 +2724,7 @@
 /* Luxury Editorial Hero */
 .hero-section {
   position: relative;
-  padding: 5.5rem 0 6.5rem 0;
+  padding: 3.1rem 0 4rem 0;
   background:
     radial-gradient(ellipse 55% 65% at 78% 35%, rgba(201, 169, 110, 0.12) 0%, transparent 65%),
     radial-gradient(ellipse 40% 45% at 10% 80%, rgba(201, 169, 110, 0.05) 0%, transparent 60%),
@@ -2822,7 +2822,7 @@
 }
 
 .hero-shoe-img {
-  height: 480px;
+  height: 430px;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2951,10 +2951,33 @@
   border-right: 1px solid rgba(201, 169, 110, 0.16);
 }
 
+.admin-sidebar .navbar-brand {
+  font-size: 1.32rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.admin-nav-item.active,
 .admin-nav-link.active {
   background: rgba(201, 169, 110, 0.12);
   color: var(--accent-light);
   border-left: 2px solid var(--accent-primary);
+}
+
+.card-header-flex {
+  gap: 1rem;
+  align-items: center;
+}
+
+.card-header-flex h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.table-header-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--accent-light);
 }
 
 .admin-page-title {
