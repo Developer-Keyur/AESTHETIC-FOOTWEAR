@@ -35,6 +35,22 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static shoe uploads folder
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Root API Info Route
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    name: 'DK Kicks Footwear API',
+    message: 'API is running',
+    frontend: 'https://dk-kicks-frontend.onrender.com',
+    endpoints: {
+      health: '/api/health',
+      products: '/api/products',
+      users: '/api/users',
+      orders: '/api/orders',
+    },
+  });
+});
+
 // Health Route (registered before DB middleware so deployment health reports independently)
 app.get('/api/health', (req, res) => {
   res.json({
