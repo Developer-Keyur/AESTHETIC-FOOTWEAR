@@ -1,25 +1,21 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { loginApi, registerApi } from '../services/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Load persisted user session from localStorage
+  const [user, setUser] = useState(() => {
     const storedUser = localStorage.getItem('dk_kicks_user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (err) {
-        console.error('Failed to parse user session', err);
-        localStorage.removeItem('dk_kicks_user');
-      }
+    if (!storedUser) return null;
+    try {
+      return JSON.parse(storedUser);
+    } catch (err) {
+      console.error('Failed to parse user session', err);
+      localStorage.removeItem('dk_kicks_user');
+      return null;
     }
-    setLoading(false);
-  }, []);
+  });
+  const [loading] = useState(false);
 
   const login = async (email, password) => {
     const data = await loginApi({ email, password });
